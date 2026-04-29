@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Greeting</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+      <div id="greeting">Good Morning</div>
+      <input type="range" min="0" max="100" value="25" id="slider">
+      <div id="timeText">6:00 AM</div>
+    </div>
+
+    <div id="sky"></div>
+
+    <script>
+        const slider = document.getElementById("slider");
+
+        function getTime(hour) {
+            let h = Math.floor(hour);
+            let minutes = Math.floor((hour % 1) * 60);
+
+            let ampm = h >= 12 ? "PM" : "AM";
+            let displayHour = h % 12;
+            if (displayHour === 0) displayHour = 12;
+
+            return `${displayHour}:${minutes.toString().padStart(2, "0")} ${ampm}`;
+        }
+
+        function updateScene(value) {
+            const sky = document.getElementById("sky");
+            sky.innerHTML = "";
+
+            let greeting = "";
+            let bg = "";
+            let isNight = false;
+
+            const hour = (value / 100) * 24;
+
+            document.getElementById("timeText").innerText = getTime(hour);
+
+            if (hour >= 5 && hour < 12) {
+                greeting = "Good Morning 🌅";
+                bg = "linear-gradient(to top, #FFB75E, #ED8F03)";
+            } else if (hour >= 12 && hour < 17) {
+                greeting = "Good Afternoon ☀️";
+                bg = "linear-gradient(to top, #56CCF2, #2F80ED)";
+            } else if (hour >= 17 && hour < 21) {
+                greeting = "Good Evening 🌇";
+                bg = "linear-gradient(to top, #FF7E5F, #FEB47B)";
+            } else {
+                greeting = "Good Night 🌙";
+                bg = "linear-gradient(to top, #141E30, #243B55)";
+                isNight = true;
+            }
+
+            document.getElementById("greeting").innerText = greeting;
+            document.body.style.background = bg;
+
+            const obj = document.createElement("div");
+            obj.classList.add("sky-object");
+            obj.classList.add(isNight ? "moon" : "sun");
+
+            obj.style.left = value + "%";
+            obj.style.top = 70 - value * 0.5 + "%";
+
+            sky.appendChild(obj);
+
+            if (isNight) {
+                for (let i = 0; i < 50; i++) {
+                    const star = document.createElement("div");
+                    star.className = "star";
+                    star.style.top = Math.random() * 100 + "%";
+                    star.style.left = Math.random() * 100 + "%";
+                    sky.appendChild(star);
+                }
+            }
+        }
+
+        updateScene(slider.value);
+        slider.addEventListener("input", (e) => {
+            updateScene(e.target.value);    
+        });
+    </script>
+  </body>
+</html>

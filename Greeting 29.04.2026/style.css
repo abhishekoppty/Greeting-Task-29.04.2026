@@ -1,0 +1,71 @@
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  transition: background 1.5s ease;
+  background: black;
+}
+
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  text-align: center;
+  color: white;
+  z-index: 2;
+}
+
+#greeting {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+#timeText {
+  font-size: 18px;
+  margin: 10px 0;
+  color: white;
+  opacity: 0.9;
+}
+
+.sky-object {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 1s ease;
+}
+
+.sun {
+  background: radial-gradient(circle, #FFD700, #FFA500);
+  box-shadow: 0 0 60px #FFD700;
+}
+
+.moon {
+  background: #fff;
+  box-shadow: 0 0 30px #fff;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+}
+
+
+input[type="range"] {
+  width: 300px;
+  cursor: pointer;
+}
+
+#timeText {
+  font-size: 18px;
+  margin-top: 10px;
+  color: white;
+  opacity: 0.9;
+}
